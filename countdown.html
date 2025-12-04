@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant Countdown</title>
+
+<!-- Montserrat font -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Montserrat', sans-serif !important; }
+
+body {
+  background: #f5f9ff;
+  min-height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#1f2a44;
+  position:relative;
+  padding: 20px;
+}
+
+/* BACKGROUND SHAPES */
+.shape {
+  position:absolute;
+  border-radius:50%;
+  background: rgba(90,130,255,0.55);
+  filter: blur(28px);
+  animation: float 20s ease-in-out infinite;
+  z-index:-1;
+}
+
+.shape:nth-child(1) { width:30vw; height:30vw; top:10%; left:5%; animation-delay:0s; opacity:0.55; }
+.shape:nth-child(2) { width:25vw; height:25vw; top:30%; left:60%; animation-delay:3s; opacity:0.55; }
+.shape:nth-child(3) { width:28vw; height:28vw; top:70%; left:10%; animation-delay:6s; opacity:0.55; }
+.shape:nth-child(4) { width:20vw; height:20vw; top:50%; left:50%; animation-delay:2s; opacity:0.55; }
+.shape:nth-child(5) { width:22vw; height:22vw; top:20%; left:80%; animation-delay:5s; opacity:0.55; }
+.shape:nth-child(6) { width:24vw; height:24vw; top:80%; left:70%; animation-delay:1s; opacity:0.55; }
+.shape:nth-child(7) { width:18vw; height:18vw; top:40%; left:35%; animation-delay:4s; opacity:0.55; }
+
+@keyframes float {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  33% { transform: translate(50px, -40px) scale(1.08) rotate(8deg); }
+  66% { transform: translate(-40px, 50px) scale(0.95) rotate(-6deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 4rem 3rem;
+  text-align:center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  animation: fadeIn 1.2s ease;
+  max-width: 400px;
+  width: 100%;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* EDITABLE HEADING */
+#editableHeading {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing:1px;
+  margin-bottom: 0.5rem;
+  color:#1e3a8a;
+  outline:none;
+  border:none;
+  background:transparent;
+  text-align:center;
+  width:100%;
+  cursor:text;
+}
+
+#editableHeading::placeholder { color:#94a3b8; }
+
+.subtitle { font-size:1rem; margin-bottom:1.5rem; opacity:0.6; }
+
+/* COUNTDOWN */
+#time {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color:#1e40af;
+  letter-spacing:1px;
+  margin-bottom:2rem;
+}
+
+/* BUTTON */
+button {
+  padding: 12px 26px;
+  border-radius:12px;
+  border:none;
+  background:#3b82f6;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.25s;
+  font-family:'Montserrat', sans-serif !important;
+}
+
+button:hover {
+  transform:scale(1.06);
+  background:#1d4ed8;
+}
+
+/* MODAL */
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter: blur(5px);
+  justify-content:center;
+  align-items:center;
+  padding: 10px;
+}
+
+.modal-content {
+  background:white;
+  padding:2rem;
+  border-radius:20px;
+  width:100%;
+  max-width:360px;
+  text-align:center;
+}
+
+input[type="datetime-local"] {
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  margin-bottom:20px;
+  font-size:1rem;
+  font-family:'Montserrat', sans-serif !important;
+}
+
+/* CURSOR */
+.cursor {
+  position:fixed;
+  width:18px; height:18px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 12px rgba(59, 130, 246, 0.4);
+  pointer-events:none;
+  mix-blend-mode: difference;
+  transition: transform .15s ease-out;
+  z-index:9999;
+}
+
+.cursor.big { transform:scale(2); }
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+  .card { padding: 3rem 2rem; }
+  #editableHeading { font-size: 1.6rem; }
+  .subtitle { font-size: 0.9rem; }
+  #time { font-size: 2rem; }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 2rem 1.5rem; }
+  #editableHeading { font-size: 1.4rem; }
+  .subtitle { font-size: 0.85rem; }
+  #time { font-size: 1.6rem; }
+  .shape { filter: blur(20px); }
+}
+</style>
+</head>
+<body>
+
+<!-- floating shapes -->
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+
+<!-- main card -->
+<div class="card">
+  <input id="editableHeading" value="Time to Btest-8" placeholder="Edit title…" />
+  <div class="subtitle">Test countdown</div>
+  <div id="time">Loading…</div>
+  <button onclick="openModal()">Set Date & Time</button>
+</div>
+
+<!-- modal -->
+<div id="dateModal" class="modal">
+  <div class="modal-content">
+    <h3 style="margin-bottom:12px;">Select Date & Time</h3>
+    <input type="datetime-local" id="dateInput">
+    <button onclick="setCountdown()">Set</button>
+  </div>
+</div>
+
+<!-- cursor -->
+<div id="cursor" class="cursor"></div>
+
+<script>
+/* COUNTDOWN */
+let timer;
+let targetDate = Date.now() + 20000;
+
+function updateCountdown() {
+  clearInterval(timer);
+  timer = setInterval(() => {
+    const now = Date.now();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("time").innerHTML = "0d 0h 0m 0s";
+      clearInterval(timer);
+      return;
+    }
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById("time").innerHTML =
+      `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }, 500);
+}
+
+updateCountdown();
+
+/* MODAL */
+function openModal() {
+  document.getElementById("dateModal").style.display="flex";
+}
+function setCountdown() {
+  const val = document.getElementById("dateInput").value;
+  if (val) {
+    targetDate = new Date(val).getTime();
+    updateCountdown();
+  }
+  document.getElementById("dateModal").style.display="none";
+}
+
+/* CURSOR */
+const cursor = document.getElementById("cursor");
+document.addEventListener("mousemove", e => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+});
+document.querySelectorAll("button, #editableHeading").forEach(el => {
+  el.addEventListener("mouseenter", () => cursor.classList.add("big"));
+  el.addEventListener("mouseleave", () => cursor.classList.remove("big"));
+});
+</script>
+
+</body>
+</html>
